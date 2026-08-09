@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future — Next-Gen AI Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="mark">F</div>
+        <span>Future</span> 
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="today" onclick="setView('today')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Today
+        </button>
+        <button class="nav-btn" data-view="calendar" onclick="setView('calendar')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Calendar
+        </button>
+        <button class="nav-btn" data-view="focus" onclick="setView('focus')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Focus
+        </button>
+        <button class="nav-btn" data-view="agents" onclick="setView('agents')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Agents
+        </button>
+      </nav>
+      <div class="sidebar-user">
+        <div class="avatar" id="userAvatar">AR</div>
+        <div class="info">
+          <p id="userNameDisplay">Alex Rivera</p>
+          <span>Pro Plan</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main">
+      <header class="topbar">
+        <div class="username-input-wrap">
+          <label for="topUsername">User:</label>
+          <input id="topUsername" type="text" value="Alex Rivera" oninput="updateUsername(this.value)" placeholder="Enter name..." />
+        </div>
+
+        <div class="command">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <input id="commandInput" type="text" placeholder="Type naturally: 'Design sync tomorrow at 3pm'..." onkeydown="handleCommand(event)" />
+          <button class="mic-btn" id="micBtn" onclick="toggleVoiceControl()" title="Voice Command">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+          </button>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" onclick="loadDemoData()">⚡ Load Demo</button>
+          <button class="ai-btn" onclick="toggleAI()">AI Assistant</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="view-area">
+
+          <!-- TODAY VIEW -->
+          <div id="view-today" class="view active">
+            <h1 class="page-title" id="userGreeting">Good morning, Alex</h1>
+            <p class="page-sub">Sunday, 9 Aug 2026 · AI Optimization Active</p>
+
+            <div class="brief">
+              <div class="brief-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div style="flex: 1">
+                <h3>Smart Assistant Overview</h3>
+                <p id="aiBriefStatus">Schedule initialized. Add events using the natural language bar above or load demo data.</p>
+                <div class="brief-actions" id="briefActions">
+                  <button class="btn btn-primary" onclick="openAddEventModal()">+ Add Event</button>
+                  <button class="btn btn-ghost" onclick="autoResolveConflicts()">Auto-Fix Conflicts</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Today's Schedule</h3>
+                <button class="link" onclick="setView('calendar')">Open Full Calendar</button>
+              </div>
+              <div id="todayScheduleList" style="padding:6px 0"></div>
+            </div>
+          </div>  
+          <!-- CALENDAR VIEW -->
+          <div id="view-calendar" class="view">
+            <h1 class="page-title">Calendar</h1>
+            <div class="cal-controls">
+              <div class="cal-nav">
+                <button class="btn btn-ghost" onclick="shiftDate(-1)">&larr; Prev</button>
+                <button class="btn btn-ghost" onclick="resetToToday()">Today</button>
+                <button class="btn btn-ghost" onclick="shiftDate(1)">Next &rarr;</button>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-ghost" onclick="autoResolveConflicts()">Auto-Fix Conflicts</button>
+                <button class="btn btn-primary" onclick="openAddEventModal()">+ Add Event</button>
+              </div>  
+            </div>  
+
+            <p class="page-sub" id="calendarDateDisplay">Sunday, 9 August 2026</p>
+
+            <div class="card">
+              <div id="calendarEventsList" style="padding:6px 0"></div>
+            </div>
+          </div>
+
+          <!-- FOCUS VIEW -->
+          <div id="view-focus" class="view"> 
+            <h1 class="page-title">Protected Focus Blocks</h1>
+            <p class="page-sub">Times reserved for deep work that AI protects from meeting invites.</p>
+            <div class="simple-list">
+              <div class="simple-item">
+                <div>
+                  <h4 style="color:var(--green)">Deep Work — Core Focus</h4>
+                  <p>Daily · 10:00 – 12:00</p>
+                </div>
+                <span class="tag tag-green">Protected</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AGENTS VIEW -->
+          <div id="view-agents" class="view">
+            <h1 class="page-title">AI Agents</h1>
+            <p class="page-sub">Active automated routines</p>
+            <div class="simple-list">
+              <div class="simple-item">
+                <div>
+                  <h4><span class="status-dot"></span>Conflict Resolver Agent</h4>
+                  <p>Detects overlapping meetings and moves low-priority events</p>
+                </div>
+                <span class="tag tag-muted">Active</span>
+              </div>
+              <div class="simple-item">
+                <div>
+                  <h4><span class="status-dot"></span>Natural Language Engine</h4>
+                  <p>Parses user prompts into structured calendar slots</p>
+                </div>
+                <span class="tag tag-muted">Active</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- AI Side Panel -->
+        <aside class="ai-panel" id="aiPanel">
+          <div class="ai-panel-header">
+            <div class="mark">F</div>
+            <span>Future AI</span>
+          </div>
+          <div class="ai-messages" id="aiMessages">
+            <div class="msg ai">
+              <div class="msg-avatar">F</div>
+              <div class="msg-bubble">I am active! Try asking me to schedule a meeting or click "Load Demo".</div>
+            </div>
+          </div>
+          <div class="ai-input-area">
+            <textarea id="aiInput" rows="1" placeholder="Type a instruction..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI()}"></textarea>
+            <div class="ai-chips">
+              <button class="chip" onclick="autoResolveConflicts()">Fix Overlaps</button>
+              <button class="chip" onclick="loadDemoData()">Load Demo</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD EVENT MODAL -->
+  <div id="eventModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h3>Add Event</h3>
+      <form onsubmit="handleCreateEvent(event)">
+        <div class="form-group">
+          <label for="eventTitleInput">Event Title</label>
+          <input id="eventTitleInput" type="text" placeholder="Product Review" required />
+        </div>
+        <div class="form-group">
+          <label for="eventTimeInput">Time</label>
+          <input id="eventTimeInput" type="time" value="10:00" required />
+        </div>
+        <div class="form-group">
+          <label for="eventTypeInput">Event Type</label>
+          <select id="eventTypeInput">
+            <option value="normal">Normal Meeting</option>
+            <option value="focus">Focus Block</option>
+            <option value="muted">Casual / Break</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="eventSubInput">Details / Subtitle</label>
+          <input id="eventSubInput" type="text" placeholder="e.g. Acme Sync · 45m" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeAddEventModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
