@@ -1,4 +1,4 @@
-let activeUsername = 'Alex Rivera';
+let activeUsername = 'User';
 let currentDate = new Date(2026, 7, 9); // Initial date: Sun Aug 9 2026
 let events = [];
 let isRecording = false;
@@ -104,12 +104,11 @@ function renderCalendar() {
   }
 }
 
-// 1. Natural Language Processing (NLP) Engine
+// Natural Language Processing (NLP) Engine
 function parseAndAddEvent(promptText) {
   const text = promptText.trim();
   if (!text) return;
 
-  // Simple Regex Time Matcher
   const timeMatch = text.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
   let timeStr = "10:00";
 
@@ -123,14 +122,12 @@ function parseAndAddEvent(promptText) {
     timeStr = `${String(hour).padStart(2, '0')}:${min}`;
   }
 
-  // Remove time words to get Title
   let titleStr = text.replace(/at\s+\d{1,2}(?::\d{2})?\s*(am|pm)?/gi, '')
                      .replace(/tomorrow|today/gi, '')
                      .trim();
 
   if (!titleStr) titleStr = "New Event";
 
-  // Check if "tomorrow" is mentioned
   const targetDate = new Date(currentDate);
   if (/tomorrow/i.test(text)) {
     targetDate.setDate(targetDate.getDate() + 1);
@@ -141,7 +138,7 @@ function parseAndAddEvent(promptText) {
     dateKey: getDateKey(targetDate),
     time: timeStr,
     title: titleStr.charAt(0).toUpperCase() + titleStr.slice(1),
-    sub: "Added via AI Natural Language",
+    sub: "Added via Poly AI",
     type: /focus|deep work/i.test(text) ? "focus" : "normal"
   };
 
@@ -151,7 +148,7 @@ function parseAndAddEvent(promptText) {
   addMsg('ai', `Parsed & added event: "${newEvt.title}" at ${newEvt.time}.`);
 }
 
-// 2. 1-Click Auto Conflict Resolver
+// 1-Click Auto Conflict Resolver
 function autoResolveConflicts() {
   const key = getDateKey(currentDate);
   const dayEvents = events.filter(e => e.dateKey === key);
@@ -161,11 +158,10 @@ function autoResolveConflicts() {
 
   dayEvents.sort((a, b) => a.time.localeCompare(b.time)).forEach(e => {
     while (seenTimes.has(e.time)) {
-      // Shift time by 1 hour
       let [h, m] = e.time.split(':').map(Number);
       h = (h + 1) % 24;
       e.time = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-      e.sub = "Rescheduled by AI";
+      e.sub = "Rescheduled by Poly AI";
       movedCount++;
     }
     seenTimes.add(e.time);
@@ -179,7 +175,7 @@ function autoResolveConflicts() {
   }
 }
 
-// 3. Multimodal Voice Commands (Speech Recognition API)
+// Voice Control
 function toggleVoiceControl() {
   const micBtn = document.getElementById('micBtn');
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -213,25 +209,23 @@ function toggleVoiceControl() {
   recognition.start();
 }
 
-// Instant Demo Data Loader (Pitch/Judge Feature)
+// Demo Data Loader
 function loadDemoData() {
   const key = getDateKey(currentDate);
   events = [
     { id: 1, dateKey: key, time: '09:00', title: 'Product Standup', sub: 'Engineering Sync', type: 'normal' },
     { id: 2, dateKey: key, time: '10:00', title: 'Deep Work Block', sub: 'Protected Slot', type: 'focus' },
     { id: 3, dateKey: key, time: '14:00', title: 'Investor Pitch', sub: 'Room 302', type: 'normal' },
-    { id: 4, dateKey: key, time: '14:00', title: 'Design Crit', sub: 'Overlapping!', type: 'normal' }, // Intentional conflict
+    { id: 4, dateKey: key, time: '14:00', title: 'Design Crit', sub: 'Overlapping!', type: 'normal' },
     { id: 5, dateKey: key, time: '16:30', title: 'Team Sync', sub: 'Weekly', type: 'muted' }
   ];
   renderCalendar();
   addMsg('ai', "Demo schedule loaded! Notice the overlap at 14:00. Click 'Auto-Fix Conflicts' to see AI resolution.");
 }
 
-// Date Navigation
 function shiftDate(days) { currentDate.setDate(currentDate.getDate() + days); renderCalendar(); }
 function resetToToday() { currentDate = new Date(2026, 7, 9); renderCalendar(); }
 
-// Navigation & Modals
 function setView(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + name).classList.add('active');
@@ -263,7 +257,6 @@ function deleteEvent(id) {
   renderCalendar();
 }
 
-// AI Panel Logic
 function toggleAI() { document.getElementById('aiPanel').classList.toggle('open'); }
 
 function addMsg(role, text) {
@@ -271,7 +264,7 @@ function addMsg(role, text) {
   const div = document.createElement('div');
   div.className = `msg ${role}`;
   div.innerHTML = role === 'ai' 
-    ? `<div class="msg-avatar">F</div><div class="msg-bubble">${text}</div>`
+    ? `<div class="msg-avatar">P</div><div class="msg-bubble">${text}</div>`
     : `<div class="msg-bubble">${text}</div>`;
   box.appendChild(div);
   box.scrollTop = box.scrollHeight;
@@ -289,9 +282,9 @@ function sendAI() {
 function handleCommand(e) {
   if (e.key === 'Enter') {
     const val = e.target.value.trim();
-    if (!val) return;       
+    if (!val) return;
     e.target.value = '';
-    addMsg('user', val);                                     
+    addMsg('user', val);
     parseAndAddEvent(val);
   }
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Future — Next-Gen AI Calendar</title>
+  <title>Poly — AI Calendar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,8 +15,8 @@
     <!-- Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-logo">
-        <div class="mark">F</div>
-        <span>Future</span> 
+        <div class="mark">P</div>
+        <span>Poly</span>
       </div>
       <nav class="nav">
         <button class="nav-btn active" data-view="today" onclick="setView('today')">
@@ -37,9 +37,9 @@
         </button>
       </nav>
       <div class="sidebar-user">
-        <div class="avatar" id="userAvatar">AR</div>
+        <div class="avatar" id="userAvatar">U</div>
         <div class="info">
-          <p id="userNameDisplay">Alex Rivera</p>
+          <p id="userNameDisplay">User</p>
           <span>Pro Plan</span>
         </div>
       </div>
@@ -50,7 +50,7 @@
       <header class="topbar">
         <div class="username-input-wrap">
           <label for="topUsername">User:</label>
-          <input id="topUsername" type="text" value="Alex Rivera" oninput="updateUsername(this.value)" placeholder="Enter name..." />
+          <input id="topUsername" type="text" value="User" oninput="updateUsername(this.value)" placeholder="Enter name..." />
         </div>
 
         <div class="command">
@@ -72,7 +72,7 @@
 
           <!-- TODAY VIEW -->
           <div id="view-today" class="view active">
-            <h1 class="page-title" id="userGreeting">Good morning, Alex</h1>
+            <h1 class="page-title" id="userGreeting">Good morning, User</h1>
             <p class="page-sub">Sunday, 9 Aug 2026 · AI Optimization Active</p>
 
             <div class="brief">
@@ -96,7 +96,8 @@
               </div>
               <div id="todayScheduleList" style="padding:6px 0"></div>
             </div>
-          </div>  
+          </div>
+
           <!-- CALENDAR VIEW -->
           <div id="view-calendar" class="view">
             <h1 class="page-title">Calendar</h1>
@@ -109,8 +110,8 @@
               <div style="display:flex;gap:8px">
                 <button class="btn btn-ghost" onclick="autoResolveConflicts()">Auto-Fix Conflicts</button>
                 <button class="btn btn-primary" onclick="openAddEventModal()">+ Add Event</button>
-              </div>  
-            </div>  
+              </div>
+            </div>
 
             <p class="page-sub" id="calendarDateDisplay">Sunday, 9 August 2026</p>
 
@@ -120,7 +121,7 @@
           </div>
 
           <!-- FOCUS VIEW -->
-          <div id="view-focus" class="view"> 
+          <div id="view-focus" class="view">
             <h1 class="page-title">Protected Focus Blocks</h1>
             <p class="page-sub">Times reserved for deep work that AI protects from meeting invites.</p>
             <div class="simple-list">
@@ -161,12 +162,12 @@
         <!-- AI Side Panel -->
         <aside class="ai-panel" id="aiPanel">
           <div class="ai-panel-header">
-            <div class="mark">F</div>
-            <span>Future AI</span>
+            <div class="mark">P</div>
+            <span>Poly AI</span>
           </div>
           <div class="ai-messages" id="aiMessages">
             <div class="msg ai">
-              <div class="msg-avatar">F</div>
+              <div class="msg-avatar">P</div>
               <div class="msg-bubble">I am active! Try asking me to schedule a meeting or click "Load Demo".</div>
             </div>
           </div>
@@ -217,4 +218,4 @@
 
   <script src="script.js"></script>
 </body>
-</html>
+</html>   
