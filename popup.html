@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Poly Quick Add</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="ext-header">
+    <div class="brand">
+      <span class="logo-mark">P</span> Poly
+    </div>
+    <span class="ext-date" id="current-date">Today</span>
+  </div>
+
+  <!-- Quick Command Input -->
+  <div class="quick-input-wrap">
+    <input type="text" id="quick-input" placeholder="e.g. Deploy site at 4pm [Work]" autofocus>
+  </div>
+
+  <!-- Quick Event Action -->
+  <div class="action-bar">
+    <button id="add-work-btn" class="btn-primary">+ Add Work</button>
+  </div>
+
+  <!-- Minimal Schedule Feed -->
+  <div class="feed-header">Today's Schedule</div>
+  <div id="event-feed" class="event-feed">
+    <!-- Events rendered dynamically -->
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
