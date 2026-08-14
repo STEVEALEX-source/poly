@@ -1,27 +1,35 @@
-future
-built this AI calendar for a hackathon because I got tired of clicking through 5 different form fields just to add a single meeting.
+# Future
 
-it basically takes care of your schedule so you don't have to think about it.
+A minimal calendar and inbox interface for managing your day.
 
-what works
-type like a normal person: type team sync tomorrow at 3pm in the bar and it parses it automatically.
+## Features
 
-voice input: click the mic icon and speak your event out loud.
+- **Today view** — morning brief, priority items, and schedule at a glance
+- **Inbox** — focused list with quick actions on important messages
+- **Calendar** — day timeline with conflict highlighting
+- **Focus blocks** — protect deep work time
+- **Agents** — background helpers for triage, scheduling, and focus protection
+- **Command bar** — type natural requests (⌘K / Ctrl+K)
+- **Side panel** — conversation-style assistance for drafts, scheduling, and conflict resolution
 
-one-click conflict fix: if you double book yourself, it highlights the overlap in red and shifts the meeting to a free slot with one click.
+## Getting started
 
-focus time: keeps your deep work blocks locked so you actually get stuff done.
+1. Open `index.html` in any modern browser
+2. Click the profile area in the sidebar to set your name
+3. Use the command bar or side panel to try actions like resolving conflicts or drafting replies
 
-demo button: click Load Demo in the top right to drop in fake events and test the conflict resolver.
+No install or server required. Everything runs locally in the browser.
 
-stack
-literally zero frameworks or npm packages.
+## Design
 
-vanilla JS
+- Dark, restrained interface
+- Clean typography and quiet surfaces
+- Responsive layout (sidebar collapses on smaller screens)
 
-raw HTML + CSS
+## File
 
-Web Speech API for voice
+- `index.html` — complete single-file app (HTML, CSS, and JavaScript)
 
-setup
-no npm install needed. just clone it and open index.html in your browser.
+## Notes
+
+This is a high-fidelity interactive prototype. Sample data is included so you can explore the interface immediately. In a production version it would connect to your real calendar and email accounts.
