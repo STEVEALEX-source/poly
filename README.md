@@ -2,16 +2,6 @@
 
 A minimal calendar and inbox interface for managing your day.
 
-## Features
-
-- **Today view** — morning brief, priority items, and schedule at a glance
-- **Inbox** — focused list with quick actions on important messages
-- **Calendar** — day timeline with conflict highlighting
-- **Focus blocks** — protect deep work time
-- **Agents** — background helpers for triage, scheduling, and focus protection
-- **Command bar** — type natural requests (⌘K / Ctrl+K)
-- **Side panel** — conversation-style assistance for drafts, scheduling, and conflict resolution
-
 ## Getting started
 
 1. Open `index.html` in any modern browser
